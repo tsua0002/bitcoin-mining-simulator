@@ -40,6 +40,8 @@ export interface SimulatorResults {
   btcMinesAjuste: number
   blocsAttendus: number
   feesBTC: number
+  dilutionFactor: number
+  uptimeFactor: number
 
   // Financier
   revenuBrut: number
@@ -76,8 +78,8 @@ export function calculateResults(params: SimulatorParams): SimulatorResults {
 
   // Dilution hashrate
   const G = params.croissanceHashrate / 100
-  const dilution = G > 0 ? Math.log(1 + G) / G : 1
-  const shareAvg = (shareStatic * dilution) / (1 + G)
+  const dilution = G > 0 ? G / ((1 + G) * Math.log(1 + G)) : 1
+  const shareAvg = shareStatic * dilution
 
   // BTC minés
   const btcStatic = shareStatic * BTC_TOTAL_PERIODE
@@ -137,6 +139,8 @@ export function calculateResults(params: SimulatorParams): SimulatorResults {
     btcMinesAjuste: btcReal,
     blocsAttendus: blocksReal,
     feesBTC: feesRevBTC,
+    dilutionFactor: dilution,
+    uptimeFactor: U,
     revenuBrut: revBrut,
     coutsTotaux: totalCost,
     beneficeAvantImpot: profitAI,

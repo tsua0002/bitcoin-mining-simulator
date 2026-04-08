@@ -309,7 +309,7 @@ export function SimulationTab({ params, results, onParamChange, language }: Simu
             variant="blue"
           />
           <ResultCard
-            label={t.btcMinedAdjusted}
+            label={`${t.btcMinedAdjusted} (dilution ×${results.dilutionFactor.toFixed(3)}, uptime ×${results.uptimeFactor.toFixed(2)})`}
             value={results.btcMinesAjuste.toFixed(3)}
             variant="blue"
           />
