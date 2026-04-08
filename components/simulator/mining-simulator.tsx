@@ -17,15 +17,17 @@ import {
 import { translations, type Language } from '@/lib/translations'
 
 interface MiningSimulatorProps {
-  documentationContent: string
+  documentationContentFr: string
+  documentationContentEn: string
 }
 
-export function MiningSimulator({ documentationContent }: MiningSimulatorProps) {
+export function MiningSimulator({ documentationContentFr, documentationContentEn }: MiningSimulatorProps) {
   const [params, setParams] = useState<SimulatorParams>(defaultParams)
   const [language, setLanguage] = useState<Language>('fr')
 
   const t = translations[language]
   const results = useMemo(() => calculateResults(params), [params])
+  const documentationContent = language === 'fr' ? documentationContentFr : documentationContentEn
 
   const handleParamChange = <K extends keyof SimulatorParams>(
     key: K,
