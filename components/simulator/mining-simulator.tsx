@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
+import { Github } from 'lucide-react'
 import { SimulationTab } from './simulation-tab'
 import { ProbabilityTab } from './probability-tab'
 import { HiddenVariablesTab } from './hidden-variables-tab'
@@ -148,8 +149,19 @@ export function MiningSimulator({ documentationContentFr, documentationContentEn
         </Tabs>
 
         {/* Footer */}
-        <footer className="mt-12 pt-6 border-t border-border text-center">
+        <footer className="mt-12 pt-6 border-t border-border text-center space-y-2">
           <p className="text-xs text-muted-foreground">{t.footerText}</p>
+          <p className="text-xs">
+            <a 
+              href="https://github.com/tsua0002/bitcoin-mining-simulator" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Github className="size-4" />
+              <span>GitHub Repository</span>
+            </a>
+          </p>
         </footer>
       </div>
     </div>
