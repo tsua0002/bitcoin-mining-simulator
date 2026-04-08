@@ -64,9 +64,7 @@ export function SimulationTab({ params, results, onParamChange, language }: Simu
           </Button>
         </div>
         <p className="text-[11px] text-muted-foreground mt-2">
-          {language === 'fr'
-            ? 'Appliquez les valeurs basses/médianes/hautes du tableau 2025-2026 (Prix BTC, hashrate réseau, électricité, croissance hashrate, fees, uptime)'
-            : 'Apply low/median/high values from 2025-2026 data table (BTC price, network hashrate, electricity, hashrate growth, fees, uptime)'}
+          {t.scenarioDescription}
         </p>
       </section>
 

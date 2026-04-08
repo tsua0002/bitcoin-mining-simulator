@@ -76,6 +76,7 @@ export interface Translations {
   scenarioLow: string
   scenarioMedium: string
   scenarioHigh: string
+  scenarioDescription: string
 
   // Footer
   footerText: string
@@ -224,10 +225,11 @@ export const translations: Record<Language, Translations> = {
     marginPerBTC: 'Marge/BTC',
     roiInvestment: 'ROI invest.',
 
-    scenario: 'Scénario 2025-2026',
+    scenario: 'Scenario 2025-2026',
     scenarioLow: 'Pessimiste',
-    scenarioMedium: 'Médian',
+    scenarioMedium: 'Median',
     scenarioHigh: 'Optimiste',
+    scenarioDescription: 'Appliquez les valeurs basses/medianes/hautes du tableau 2025-2026 (Prix BTC, hashrate reseau, electricite, croissance hashrate, fees, uptime)',
 
     footerText:
       'Simulateur basé sur le modèle financier pour ferme de mining Bitcoin — Période 3.125 BTC/bloc (post-halving 2024)',
@@ -386,6 +388,7 @@ export const translations: Record<Language, Translations> = {
     scenarioLow: 'Pessimistic',
     scenarioMedium: 'Median',
     scenarioHigh: 'Optimistic',
+    scenarioDescription: 'Apply low/median/high values from 2025-2026 data table (BTC price, network hashrate, electricity, hashrate growth, fees, uptime)',
 
     footerText:
       'Simulator based on the financial model for Bitcoin mining farm — Period 3.125 BTC/block (post-halving 2024)',
