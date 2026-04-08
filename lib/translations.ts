@@ -158,6 +158,7 @@ export interface Translations {
   priceRange: string
   projectedProfit: string
   profitMargin: string
+}
 
 export const translations: Record<Language, Translations> = {
   fr: {
