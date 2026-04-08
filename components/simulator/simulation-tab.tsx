@@ -4,6 +4,7 @@ import { ParameterSlider } from './parameter-slider'
 import { ResultCard } from './result-card'
 import { CostChart } from './cost-chart'
 import { SensitivityTable } from './sensitivity-table'
+import { Button } from '@/components/ui/button'
 import type { SimulatorParams, SimulatorResults } from '@/lib/mining-calculator'
 import {
   formatNumber,
@@ -11,21 +12,69 @@ import {
   formatPercent,
   JOURS_PAR_PERIODE,
 } from '@/lib/mining-calculator'
+import { translations, type Language } from '@/lib/translations'
+import { applyScenario, type ScenarioType } from '@/lib/scenario-data'
 
 interface SimulationTabProps {
   params: SimulatorParams
   results: SimulatorResults
   onParamChange: <K extends keyof SimulatorParams>(key: K, value: SimulatorParams[K]) => void
+  language: Language
 }
 
-export function SimulationTab({ params, results, onParamChange }: SimulationTabProps) {
+export function SimulationTab({ params, results, onParamChange, language }: SimulationTabProps) {
+  const t = translations[language]
+
+  const handleScenarioChange = (scenario: ScenarioType) => {
+    const newParams = applyScenario(params, scenario)
+    Object.entries(newParams).forEach(([key, value]) => {
+      onParamChange(key as keyof SimulatorParams, value)
+    })
+  }
+
   return (
     <div className="space-y-6">
+      {/* Scenario Selector */}
+      <section className="bg-secondary/30 rounded-xl p-4 border border-border/50">
+        <h3 className="text-sm font-medium mb-3">{t.scenario}</h3>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handleScenarioChange('low')}
+            className="text-xs"
+          >
+            {t.scenarioLow}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handleScenarioChange('medium')}
+            className="text-xs"
+          >
+            {t.scenarioMedium}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handleScenarioChange('high')}
+            className="text-xs"
+          >
+            {t.scenarioHigh}
+          </Button>
+        </div>
+        <p className="text-[11px] text-muted-foreground mt-2">
+          {language === 'fr'
+            ? 'Appliquez les valeurs basses/médianes/hautes du tableau 2025-2026 (Prix BTC, hashrate réseau, électricité, croissance hashrate, fees, uptime)'
+            : 'Apply low/median/high values from 2025-2026 data table (BTC price, network hashrate, electricity, hashrate growth, fees, uptime)'}
+        </p>
+      </section>
+
       {/* Paramètres ferme */}
       <section>
-        <h3 className="text-sm font-medium mb-3">Paramètres ferme</h3>
+        <h3 className="text-sm font-medium mb-3">{t.farmParameters}</h3>
         <ParameterSlider
-          label="Nombre ASICs (N)"
+          label={t.numberOfASICs}
           value={params.nombreASICs}
           min={10}
           max={5000}
@@ -33,7 +82,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('nombreASICs', v)}
         />
         <ParameterSlider
-          label="Hashrate/machine (TH/s)"
+          label={t.hashratePerMachine}
           value={params.hashrateMachine}
           min={100}
           max={500}
@@ -42,7 +91,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('hashrateMachine', v)}
         />
         <ParameterSlider
-          label="Watts/machine"
+          label={t.wattsPerMachine}
           value={params.wattsMachine}
           min={1500}
           max={6000}
@@ -51,7 +100,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('wattsMachine', v)}
         />
         <ParameterSlider
-          label="Prix/machine ($)"
+          label={t.pricePerMachine}
           value={params.prixMachine}
           min={1000}
           max={15000}
@@ -63,9 +112,9 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
 
       {/* Marché */}
       <section>
-        <h3 className="text-sm font-medium mb-3">Marché</h3>
+        <h3 className="text-sm font-medium mb-3">{t.market}</h3>
         <ParameterSlider
-          label="Prix BTC ($)"
+          label={t.btcPrice}
           value={params.prixBTC}
           min={20000}
           max={500000}
@@ -74,7 +123,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('prixBTC', v)}
         />
         <ParameterSlider
-          label="Hashrate réseau (EH/s)"
+          label={t.networkHashrate}
           value={params.hashrateReseau}
           min={300}
           max={2000}
@@ -83,7 +132,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('hashrateReseau', v)}
         />
         <ParameterSlider
-          label="Croissance hashrate/an (%)"
+          label={t.hashrateGrowth}
           value={params.croissanceHashrate}
           min={0}
           max={80}
@@ -95,9 +144,9 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
 
       {/* Coûts opérationnels */}
       <section>
-        <h3 className="text-sm font-medium mb-3">Coûts opérationnels</h3>
+        <h3 className="text-sm font-medium mb-3">{t.operationalCosts}</h3>
         <ParameterSlider
-          label="Électricité ($/kWh)"
+          label={t.electricity}
           value={params.electricite}
           min={0.02}
           max={0.2}
@@ -107,7 +156,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('electricite', v)}
         />
         <ParameterSlider
-          label="Inflation élec/an (%)"
+          label={t.electricityInflation}
           value={params.inflationElec}
           min={0}
           max={15}
@@ -116,7 +165,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('inflationElec', v)}
         />
         <ParameterSlider
-          label="Refroidissement (% élec)"
+          label={t.cooling}
           value={params.refroidissement}
           min={10}
           max={35}
@@ -125,7 +174,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('refroidissement', v)}
         />
         <ParameterSlider
-          label="Infra/machine/mois ($)"
+          label={t.infraPerMachine}
           value={params.infraMachineMois}
           min={10}
           max={100}
@@ -134,7 +183,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('infraMachineMois', v)}
         />
         <ParameterSlider
-          label="Maintenance/machine/mois ($)"
+          label={t.maintenancePerMachine}
           value={params.maintenanceMachineMois}
           min={5}
           max={40}
@@ -143,7 +192,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('maintenanceMachineMois', v)}
         />
         <ParameterSlider
-          label="Divers/machine/mois ($)"
+          label={t.miscPerMachine}
           value={params.diversMachineMois}
           min={0}
           max={30}
@@ -152,7 +201,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('diversMachineMois', v)}
         />
         <ParameterSlider
-          label="Pool fee (%)"
+          label={t.poolFee}
           value={params.poolFee}
           min={0}
           max={5}
@@ -161,7 +210,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('poolFee', v)}
         />
         <ParameterSlider
-          label="Fees moyen/bloc (BTC)"
+          label={t.avgFeesPerBlock}
           value={params.feesMoyenBloc}
           min={0}
           max={1}
@@ -174,9 +223,9 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
 
       {/* Variables financières */}
       <section>
-        <h3 className="text-sm font-medium mb-3">Variables financières</h3>
+        <h3 className="text-sm font-medium mb-3">{t.financialVariables}</h3>
         <ParameterSlider
-          label="Amortissement HW (mois)"
+          label={t.hwDepreciation}
           value={params.amortissementHW}
           min={12}
           max={48}
@@ -185,7 +234,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('amortissementHW', v)}
         />
         <ParameterSlider
-          label="CAPEX infra ($)"
+          label={t.capexInfra}
           value={params.capexInfra}
           min={0}
           max={500000}
@@ -194,7 +243,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('capexInfra', v)}
         />
         <ParameterSlider
-          label="Amort CAPEX (mois)"
+          label={t.capexDepreciation}
           value={params.amortCapex}
           min={12}
           max={60}
@@ -203,7 +252,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('amortCapex', v)}
         />
         <ParameterSlider
-          label="Coût capital/an (%)"
+          label={t.costOfCapital}
           value={params.coutCapital}
           min={0}
           max={20}
@@ -212,7 +261,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('coutCapital', v)}
         />
         <ParameterSlider
-          label="Taux imposition (%)"
+          label={t.taxRate}
           value={params.tauxImposition}
           min={0}
           max={40}
@@ -221,7 +270,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('tauxImposition', v)}
         />
         <ParameterSlider
-          label="Spread conversion (%)"
+          label={t.conversionSpread}
           value={params.spreadConversion}
           min={0}
           max={2}
@@ -231,7 +280,7 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
           onChange={(v) => onParamChange('spreadConversion', v)}
         />
         <ParameterSlider
-          label="Uptime (%)"
+          label={t.uptime}
           value={params.uptime}
           min={85}
           max={100}
@@ -244,25 +293,25 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
       {/* Résultats */}
       <div className="border-t border-border pt-6">
         <h3 className="text-sm font-medium mb-4">
-          Résultats — période de 52 500 blocs (~{JOURS_PAR_PERIODE.toFixed(2)} jours)
+          {t.results} — {t.resultsSubtitle.replace('{days}', JOURS_PAR_PERIODE.toFixed(2))}
         </h3>
         
         <div className="flex flex-wrap gap-3 mb-3">
           <ResultCard
-            label="Part réseau (statique)"
+            label={t.networkShareStatic}
             value={results.partReseauStatique.toExponential(2)}
           />
           <ResultCard
-            label="Part réseau (moy. diluée)"
+            label={t.networkShareDiluted}
             value={results.partReseauDiluee.toExponential(2)}
           />
           <ResultCard
-            label="BTC minés (statique)"
+            label={t.btcMinedStatic}
             value={results.btcMinesStatique.toFixed(3)}
             variant="blue"
           />
           <ResultCard
-            label="BTC minés (ajusté dilution+uptime)"
+            label={t.btcMinedAdjusted}
             value={results.btcMinesAjuste.toFixed(3)}
             variant="blue"
           />
@@ -270,21 +319,21 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
 
         <div className="flex flex-wrap gap-3 mb-3">
           <ResultCard
-            label="Blocs attendus (lambda)"
+            label={t.expectedBlocks}
             value={results.blocsAttendus.toFixed(2)}
             variant="blue"
           />
           <ResultCard
-            label="+ Fees BTC"
+            label={t.btcFees}
             value={results.feesBTC.toFixed(3)}
           />
           <ResultCard
-            label="Revenu brut ($)"
+            label={t.grossRevenue}
             value={formatCurrency(Math.round(results.revenuBrut))}
             variant="blue"
           />
           <ResultCard
-            label="Coûts totaux ($)"
+            label={t.totalCosts}
             value={formatCurrency(Math.round(results.coutsTotaux))}
             variant="red"
           />
@@ -292,54 +341,54 @@ export function SimulationTab({ params, results, onParamChange }: SimulationTabP
 
         <div className="flex flex-wrap gap-3">
           <ResultCard
-            label="Bénéfice avant impôt"
+            label={t.profitBeforeTax}
             value={formatCurrency(Math.round(results.beneficeAvantImpot))}
             variant={results.beneficeAvantImpot >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Impôt"
+            label={t.tax}
             value={formatCurrency(Math.round(results.impot))}
             variant="red"
           />
           <ResultCard
-            label="Bénéfice net après impôt"
+            label={t.netProfit}
             value={formatCurrency(Math.round(results.beneficeNet))}
             variant={results.beneficeNet >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Marge nette"
+            label={t.netMargin}
             value={formatPercent(results.margeNette)}
             variant={results.margeNette >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Coût prod./BTC (all-in)"
+            label={t.productionCostPerBTC}
             value={formatCurrency(Math.round(results.coutProductionBTC))}
           />
           <ResultCard
-            label="Break-even BTC"
+            label={t.breakEvenBTC}
             value={formatCurrency(Math.round(results.coutProductionBTC))}
           />
           <ResultCard
-            label="Marge/BTC"
+            label={t.marginPerBTC}
             value={formatCurrency(Math.round(results.margeBTC))}
             variant={results.margeBTC >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="ROI invest."
-            value={results.roiMois ? `${results.roiMois} mois` : 'N/A'}
+            label={t.roiInvestment}
+            value={results.roiMois ? `${results.roiMois} ${language === 'fr' ? 'mois' : 'months'}` : 'N/A'}
           />
         </div>
       </div>
 
       {/* Structure des coûts */}
       <div className="border-t border-border pt-6">
-        <h3 className="text-sm font-medium mb-4">Structure des coûts</h3>
+        <h3 className="text-sm font-medium mb-4">{t.costStructure}</h3>
         <CostChart costs={results.couts} totalCost={results.coutsTotaux} />
       </div>
 
       {/* Sensibilité au prix BTC */}
       <div className="border-t border-border pt-6">
-        <h3 className="text-sm font-medium mb-4">Sensibilité au prix BTC</h3>
+        <h3 className="text-sm font-medium mb-4">{t.btcSensitivity}</h3>
         <SensitivityTable params={params} results={results} />
       </div>
     </div>

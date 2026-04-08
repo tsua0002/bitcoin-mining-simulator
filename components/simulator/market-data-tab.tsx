@@ -1,5 +1,7 @@
 'use client'
 
+import { translations, type Language } from '@/lib/translations'
+
 const marketData = [
   {
     parametre: 'Hashrate réseau (EH/s)',
@@ -124,25 +126,33 @@ const marketData = [
   },
 ]
 
-export function MarketDataTab() {
+interface MarketDataTabProps {
+  language: Language
+}
+
+export function MarketDataTab({ language }: MarketDataTabProps) {
+  const t = translations[language]
+
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="text-sm font-medium mb-4">Données estimées 2025-2026</h3>
+        <h3 className="text-sm font-medium mb-4">
+          {language === 'fr' ? 'Données estimées 2025-2026' : 'Estimated data 2025-2026'}
+        </h3>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border">
                 <th className="text-left py-2 px-3 font-normal text-muted-foreground">
-                  Paramètre
+                  {t.parameter}
                 </th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  Valeur basse
+                  {t.lowValue}
                 </th>
-                <th className="text-right py-2 px-3 font-normal text-muted-foreground">Médiane</th>
+                <th className="text-right py-2 px-3 font-normal text-muted-foreground">{t.median}</th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  Valeur haute
+                  {t.highValue}
                 </th>
               </tr>
             </thead>
@@ -168,8 +178,7 @@ export function MarketDataTab() {
         </div>
 
         <p className="text-[11px] text-muted-foreground mt-4 leading-relaxed">
-          Données compilées depuis les sources listées dans l&apos;onglet Sources. Fourchettes
-          indicatives, valeurs réelles variables selon juridiction et fournisseur.
+          {t.marketDataNote}
         </p>
       </section>
     </div>

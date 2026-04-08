@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
 import { SimulationTab } from './simulation-tab'
 import { ProbabilityTab } from './probability-tab'
 import { HiddenVariablesTab } from './hidden-variables-tab'
@@ -13,6 +14,7 @@ import {
   calculateResults,
   type SimulatorParams,
 } from '@/lib/mining-calculator'
+import { translations, type Language } from '@/lib/translations'
 
 interface MiningSimulatorProps {
   documentationContent: string
@@ -20,7 +22,9 @@ interface MiningSimulatorProps {
 
 export function MiningSimulator({ documentationContent }: MiningSimulatorProps) {
   const [params, setParams] = useState<SimulatorParams>(defaultParams)
+  const [language, setLanguage] = useState<Language>('fr')
 
+  const t = translations[language]
   const results = useMemo(() => calculateResults(params), [params])
 
   const handleParamChange = <K extends keyof SimulatorParams>(
@@ -34,35 +38,71 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
     <div className="min-h-screen bg-background">
       <div className="max-w-5xl mx-auto px-4 py-8">
         {/* Header */}
-        <header className="mb-8">
-          <h1 className="text-2xl font-semibold text-foreground mb-2 text-balance">
-            Simulateur de rentabilité — Ferme de mining Bitcoin
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Modèle financier complet pour la période post-halving 2024 (3.125 BTC/bloc)
-          </p>
+        <header className="mb-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold text-foreground mb-2 text-balance">
+              {t.title}
+            </h1>
+            <p className="text-sm text-muted-foreground">{t.subtitle}</p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant={language === 'fr' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLanguage('fr')}
+              className="text-xs"
+            >
+              FR
+            </Button>
+            <Button
+              variant={language === 'en' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLanguage('en')}
+              className="text-xs"
+            >
+              EN
+            </Button>
+          </div>
         </header>
 
         {/* Main Tabs */}
         <Tabs defaultValue="simulation" className="w-full">
-          <TabsList className="w-full flex-wrap h-auto gap-0 mb-6 bg-transparent p-0 border-b border-border rounded-none">
-            <TabsTrigger value="simulation" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Simulation
+          <TabsList className="w-full flex-wrap h-auto gap-1 mb-6 bg-muted/30 p-1 rounded-xl">
+            <TabsTrigger
+              value="simulation"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.simulation}
             </TabsTrigger>
-            <TabsTrigger value="probability" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Probabilité blocs
+            <TabsTrigger
+              value="probability"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.probability}
             </TabsTrigger>
-            <TabsTrigger value="hidden" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Variables cachées
+            <TabsTrigger
+              value="hidden"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.hiddenVariables}
             </TabsTrigger>
-            <TabsTrigger value="market" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Données 2025-2026
+            <TabsTrigger
+              value="market"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.marketData}
             </TabsTrigger>
-            <TabsTrigger value="sources" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Sources
+            <TabsTrigger
+              value="sources"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.sources}
             </TabsTrigger>
-            <TabsTrigger value="documentation" className="text-xs sm:text-sm rounded-none border-b-2 border-transparent data-[state=active]:border-blue-500 data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-2">
-              Documentation
+            <TabsTrigger
+              value="documentation"
+              className="text-xs sm:text-sm rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-sm px-4 py-2"
+            >
+              {t.documentation}
             </TabsTrigger>
           </TabsList>
 
@@ -71,6 +111,7 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
               params={params}
               results={results}
               onParamChange={handleParamChange}
+              language={language}
             />
           </TabsContent>
 
@@ -83,7 +124,7 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
           </TabsContent>
 
           <TabsContent value="market">
-            <MarketDataTab />
+            <MarketDataTab language={language} />
           </TabsContent>
 
           <TabsContent value="sources">
@@ -97,10 +138,7 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
 
         {/* Footer */}
         <footer className="mt-12 pt-6 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-            Simulateur basé sur le modèle financier pour ferme de mining Bitcoin — Période 3.125
-            BTC/bloc (post-halving 2024)
-          </p>
+          <p className="text-xs text-muted-foreground">{t.footerText}</p>
         </footer>
       </div>
     </div>
