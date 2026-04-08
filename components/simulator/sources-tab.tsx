@@ -2,6 +2,7 @@
 
 import { ExternalLink } from 'lucide-react'
 import { translations, type Language } from '@/lib/translations'
+import { sourceItems } from '@/lib/sources-data'
 
 const sources = [
   {
@@ -116,7 +117,7 @@ const sources = [
 
 export function SourcesTab({ language }: { language: Language }) {
   const t = translations[language]
-  return (
+  const sources = sourceItems[language]
     <div className="space-y-6">
       <section>
         <h3 className="text-sm font-medium mb-4">
