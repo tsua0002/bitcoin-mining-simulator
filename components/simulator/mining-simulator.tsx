@@ -19,15 +19,16 @@ import { translations, type Language } from '@/lib/translations'
 interface MiningSimulatorProps {
   documentationContentFr: string
   documentationContentEn: string
+  documentationContentZh: string
 }
 
-export function MiningSimulator({ documentationContentFr, documentationContentEn }: MiningSimulatorProps) {
+export function MiningSimulator({ documentationContentFr, documentationContentEn, documentationContentZh }: MiningSimulatorProps) {
   const [params, setParams] = useState<SimulatorParams>(defaultParams)
   const [language, setLanguage] = useState<Language>('fr')
 
   const t = translations[language]
   const results = useMemo(() => calculateResults(params), [params])
-  const documentationContent = language === 'fr' ? documentationContentFr : documentationContentEn
+  const documentationContent = language === 'fr' ? documentationContentFr : language === 'en' ? documentationContentEn : documentationContentZh
 
   const handleParamChange = <K extends keyof SimulatorParams>(
     key: K,
@@ -63,6 +64,14 @@ export function MiningSimulator({ documentationContentFr, documentationContentEn
               className="text-xs"
             >
               EN
+            </Button>
+            <Button
+              variant={language === 'zh' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLanguage('zh')}
+              className="text-xs"
+            >
+              中文
             </Button>
           </div>
         </header>

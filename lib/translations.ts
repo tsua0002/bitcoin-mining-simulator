@@ -1,4 +1,4 @@
-export type Language = 'fr' | 'en'
+export type Language = 'fr' | 'en' | 'zh'
 
 export interface Translations {
   // Header
@@ -479,5 +479,164 @@ export const translations: Record<Language, Translations> = {
     priceRange: 'BTC Price',
     projectedProfit: 'Projected Profit',
     profitMargin: 'Profit Margin',
+  },
+  zh: {
+    title: '比特币矿场盈利能力模拟器',
+    subtitle: '完整的财务模型，用于2024年减半后期间(3.125 BTC/块)',
+
+    simulation: '模拟',
+    probability: '块概率',
+    hiddenVariables: '隐藏变量',
+    marketData: '2025-2026数据',
+    sources: '来源',
+    documentation: '文档',
+
+    farmParameters: '矿场参数',
+    market: '市场',
+    operationalCosts: '运营成本',
+    financialVariables: '财务变量',
+    results: '结果',
+    resultsSubtitle: '52,500个块的周期(约{days}天)',
+    costStructure: '成本结构',
+    btcSensitivity: '比特币价格敏感性',
+
+    numberOfASICs: '矿机数量(N)',
+    hashratePerMachine: '每台算力(TH/s)',
+    wattsPerMachine: '每台功率(W)',
+    pricePerMachine: '每台价格($)',
+
+    btcPrice: '比特币价格($)',
+    networkHashrate: '网络算力(EH/s)',
+    hashrateGrowth: '年增长率(%)',
+
+    electricity: '电价($/kWh)',
+    electricityInflation: '年电价上涨(%)',
+    cooling: '冷却(% 电力)',
+    infraPerMachine: '基础设施/台/月($)',
+    maintenancePerMachine: '维护/台/月($)',
+    miscPerMachine: '杂项/台/月($)',
+    poolFee: '矿池费用(%)',
+    avgFeesPerBlock: '平均费用/块(BTC)',
+
+    hwDepreciation: '硬件折旧(月)',
+    capexInfra: '基础设施资本支出($)',
+    capexDepreciation: '资本支出折旧(月)',
+    costOfCapital: '年资本成本(%)',
+    taxRate: '税率(%)',
+    conversionSpread: '转换点差(%)',
+    uptime: '正常运行时间(%)',
+
+    networkShareStatic: '网络份额(静态)',
+    networkShareDiluted: '网络份额(平均稀释)',
+    btcMinedStatic: '开采的BTC(静态)',
+    btcMinedAdjusted: '开采的BTC(调整稀释+正常运行时间)',
+    expectedBlocks: '预期块数(λ)',
+    btcFees: '+ BTC费用',
+    grossRevenue: '总收入($)',
+    totalCosts: '总成本($)',
+    profitBeforeTax: '税前利润',
+    tax: '税金',
+    netProfit: '税后净利润',
+    netMargin: '净利率',
+    productionCostPerBTC: '每个BTC的生产成本(全包)',
+    breakEvenBTC: '盈亏平衡比特币价格',
+    marginPerBTC: '每个BTC的利润',
+    roiInvestment: '投资回报率',
+
+    scenario: '2025-2026场景',
+    scenarioLow: '悲观',
+    scenarioMedium: '中位数',
+    scenarioHigh: '乐观',
+    scenarioDescription: '应用2025-2026数据表中的低/中/高值(比特币价格、网络算力、电力、算力增长、费用、正常运行时间)',
+
+    footerText:
+      '基于比特币矿场财务模型的模拟器 — 3.125 BTC/块期间(2024年减半后)',
+
+    parameter: '参数',
+    lowValue: '低值',
+    median: '中位数',
+    highValue: '高值',
+    marketDataNote:
+      '数据汇编自"来源"标签中列出的来源。指示性范围，实际值因司法管辖区和提供商而异。',
+
+    // Probability tab
+    discreteVsAverage: '离散现实vs统计平均值',
+    blockReality:
+      '当你赢得一个块时，你会收到正好3.125个BTC(+费用)。不是平均值。平均数字只有在大量块上才能实现。网络份额小，可能几周没有块，然后一次赢2个。',
+    expectedBlocksLabel: 'Lambda(预期块数)',
+    expectedBTCLabel: '预期平均BTC',
+    btcPerBlockLabel: '每个赢得的块的BTC',
+    standardDeviationLabel: '标准差(块)',
+    p0Label: 'P(0块) = 0 BTC',
+    p1Label: 'P(1块) = 3.125 BTC',
+    p2Label: 'P(2块) = 6.250 BTC',
+    p3plusLabel: 'P(≥3块)',
+    poissonDistribution: '泊松分布 — 周期内赢得的块',
+    convergenceToAverage: '收敛到平均值 — 时间范围',
+    convergenceNote:
+      '达到相对标准差低于阈值所需的周期数(×52,500块):',
+    advicePoolMining: '建议矿池挖矿',
+    adviceVarianceAcceptable: '方差可接受',
+
+    // Hidden variables tab
+    hiddenVariablesImpact: '隐藏变量对利润的影响',
+    naiveVsAdjusted: '比较:朴素静态计算 vs 调整后的计算(含所有变量)。',
+    naiveBenefit: '朴素利润(静态)',
+    realBenefit: '实际利润(调整)',
+    gap: '差异',
+    reduction: '减少',
+    adjustmentDecomposition: '调整分解',
+    variable: '变量',
+    impactOnRevenue: '对收入的影响',
+    impactOnCosts: '对成本的影响',
+    netEffect: '净效应',
+    totalAdjustmentsRevenue: '总收入调整',
+    totalAdjustmentsCosts: '总成本调整',
+    taxImpact: '税收影响',
+    dilutionImpact: '算力稀释',
+    downtimeImpact: '停机时间',
+    feesImpact: '交易费用',
+    electricityInflationImpact: '电价上涨',
+    capexAmortization: '基础设施资本支出折旧',
+    capitalCost: '资本成本',
+    conversionFiat: '法币转换',
+    taxation: '税收',
+
+    // Sources tab
+    dataSources: '数据来源和参考资料',
+    sourceDataTable: '来源表',
+    sourceHeaderData: '数据',
+    sourceHeaderSource: '来源',
+    sourceHeaderURL: '网址/访问',
+    sourceHeaderFrequency: '更新频率',
+    sourcesNote:
+      '为了保持表格最新:算力/难度/费用数据每天变化。硬件和电价每月变化。在Hashrate Index + CoinGecko API + EIA上设置警报进行自动监控。',
+    realtime: '实时',
+    daily: '每日',
+    weekly: '每周',
+    biweekly: '约14天',
+    monthly: '每月',
+    quarterly: '每季度',
+    semiannual: '半年',
+    annual: '每年',
+
+    // Documentation tab
+    fullDocumentation: '完整文档',
+    documentationAvailable: '财务模型 — 比特币矿场',
+    downloadDocument: '下载文档(Markdown)',
+
+    // Cost Chart
+    costBreakdown: '成本结构',
+    hardware: '硬件',
+    infrastructure: '基础设施',
+    maintenance: '维护',
+    miscellaneous: '杂项',
+    capex: '资本支出',
+
+    // Sensitivity table
+    btcPriceSensitivity: '比特币价格敏感性',
+    priceRange: '比特币价格',
+    projectedProfit: '预计利润',
+    profitMargin: '利润率',
   },
 }
