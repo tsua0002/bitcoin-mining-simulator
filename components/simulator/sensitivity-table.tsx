@@ -3,13 +3,16 @@
 import type { SimulatorParams, SimulatorResults } from '@/lib/mining-calculator'
 import { formatCurrency, formatPercent, MOIS_PAR_PERIODE } from '@/lib/mining-calculator'
 import { cn } from '@/lib/utils'
+import { translations, type Language } from '@/lib/translations'
 
 interface SensitivityTableProps {
   params: SimulatorParams
   results: SimulatorResults
+  language?: Language
 }
 
-export function SensitivityTable({ params, results }: SensitivityTableProps) {
+export function SensitivityTable({ params, results, language = 'fr' }: SensitivityTableProps) {
+  const t = translations[language]
   const prices = [30000, 40000, 50000, 60000, 80000, 100000, 120000, 150000, 200000, 250000]
 
   // Recalculer les coûts fixes (hors pool fees et conversion qui dépendent du prix)
@@ -44,16 +47,16 @@ export function SensitivityTable({ params, results }: SensitivityTableProps) {
       <table className="w-full text-xs">
         <thead>
           <tr className="border-b border-border">
-            <th className="text-left py-2 px-3 font-normal text-muted-foreground">Prix BTC</th>
-            <th className="text-right py-2 px-3 font-normal text-muted-foreground">Revenu</th>
-            <th className="text-right py-2 px-3 font-normal text-muted-foreground">Coûts</th>
+            <th className="text-left py-2 px-3 font-normal text-muted-foreground">{t.priceRange}</th>
+            <th className="text-right py-2 px-3 font-normal text-muted-foreground">{language === 'fr' ? 'Revenu' : 'Revenue'}</th>
+            <th className="text-right py-2 px-3 font-normal text-muted-foreground">{language === 'fr' ? 'Coûts' : 'Costs'}</th>
             <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-              Bénéf. avant impôt
+              {language === 'fr' ? 'Bénéf. avant impôt' : 'Profit before tax'}
             </th>
             <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-              Bénéf. après impôt
+              {language === 'fr' ? 'Bénéf. après impôt' : 'Profit after tax'}
             </th>
-            <th className="text-right py-2 px-3 font-normal text-muted-foreground">Marge nette</th>
+            <th className="text-right py-2 px-3 font-normal text-muted-foreground">{t.profitMargin}</th>
           </tr>
         </thead>
         <tbody>

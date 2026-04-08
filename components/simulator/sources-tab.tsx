@@ -1,6 +1,7 @@
 'use client'
 
 import { ExternalLink } from 'lucide-react'
+import { translations, type Language } from '@/lib/translations'
 
 const sources = [
   {
@@ -113,23 +114,30 @@ const sources = [
   },
 ]
 
-export function SourcesTab() {
+export function SourcesTab({ language }: { language: Language }) {
+  const t = translations[language]
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="text-sm font-medium mb-4">Sources de données et références</h3>
+        <h3 className="text-sm font-medium mb-4">
+          {t.dataSources}
+        </h3>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-left py-2 px-3 font-normal text-muted-foreground">Donnée</th>
-                <th className="text-left py-2 px-3 font-normal text-muted-foreground">Source</th>
                 <th className="text-left py-2 px-3 font-normal text-muted-foreground">
-                  URL / accès
+                  {t.sourceHeaderData}
                 </th>
                 <th className="text-left py-2 px-3 font-normal text-muted-foreground">
-                  Fréquence MAJ
+                  {t.sourceHeaderSource}
+                </th>
+                <th className="text-left py-2 px-3 font-normal text-muted-foreground">
+                  {t.sourceHeaderURL}
+                </th>
+                <th className="text-left py-2 px-3 font-normal text-muted-foreground">
+                  {t.sourceHeaderFrequency}
                 </th>
               </tr>
             </thead>
@@ -157,9 +165,7 @@ export function SourcesTab() {
         </div>
 
         <p className="text-[11px] text-muted-foreground mt-4 leading-relaxed">
-          Pour maintenir les tableaux à jour : les données hashrate/difficulté/fees changent
-          quotidiennement. Les prix hardware et élec. changent mensuellement. Configurer des
-          alertes sur Hashrate Index + CoinGecko API + EIA pour un suivi automatisé.
+          {t.sourcesNote}
         </p>
       </section>
     </div>

@@ -383,13 +383,13 @@ export function SimulationTab({ params, results, onParamChange, language }: Simu
       {/* Structure des coûts */}
       <div className="border-t border-border pt-6">
         <h3 className="text-sm font-medium mb-4">{t.costStructure}</h3>
-        <CostChart costs={results.couts} totalCost={results.coutsTotaux} />
+        <CostChart costs={results.couts} totalCost={results.coutsTotaux} language={language} />
       </div>
 
       {/* Sensibilité au prix BTC */}
       <div className="border-t border-border pt-6">
         <h3 className="text-sm font-medium mb-4">{t.btcSensitivity}</h3>
-        <SensitivityTable params={params} results={results} />
+        <SensitivityTable params={params} results={results} language={language} />
       </div>
     </div>
   )

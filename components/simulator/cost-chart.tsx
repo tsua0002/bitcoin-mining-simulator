@@ -7,9 +7,10 @@ import { formatCurrency } from '@/lib/mining-calculator'
 interface CostChartProps {
   costs: CostItem[]
   totalCost: number
+  language?: 'fr' | 'en'
 }
 
-export function CostChart({ costs, totalCost }: CostChartProps) {
+export function CostChart({ costs, totalCost, language = 'fr' }: CostChartProps) {
   const data = costs.map((c) => ({
     name: c.nom,
     value: Math.round(c.valeur),
@@ -24,8 +25,8 @@ export function CostChart({ costs, totalCost }: CostChartProps) {
         <table className="w-full text-xs">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left py-2 px-2 font-normal text-muted-foreground">Poste</th>
-              <th className="text-right py-2 px-2 font-normal text-muted-foreground">$/période</th>
+              <th className="text-left py-2 px-2 font-normal text-muted-foreground">{language === 'fr' ? 'Poste' : 'Item'}</th>
+              <th className="text-right py-2 px-2 font-normal text-muted-foreground">{language === 'fr' ? '$/période' : '$/period'}</th>
               <th className="text-right py-2 px-2 font-normal text-muted-foreground">%</th>
             </tr>
           </thead>
@@ -42,7 +43,7 @@ export function CostChart({ costs, totalCost }: CostChartProps) {
               </tr>
             ))}
             <tr className="font-medium">
-              <td className="py-2 px-2">Total</td>
+              <td className="py-2 px-2">{language === 'fr' ? 'Total' : 'Total'}</td>
               <td className="py-2 px-2 text-right tabular-nums">
                 {formatCurrency(Math.round(totalCost))}
               </td>

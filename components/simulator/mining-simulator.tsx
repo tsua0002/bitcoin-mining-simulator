@@ -116,11 +116,11 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
           </TabsContent>
 
           <TabsContent value="probability">
-            <ProbabilityTab results={results} />
+            <ProbabilityTab results={results} language={language} />
           </TabsContent>
 
           <TabsContent value="hidden">
-            <HiddenVariablesTab params={params} results={results} />
+            <HiddenVariablesTab params={params} results={results} language={language} />
           </TabsContent>
 
           <TabsContent value="market">
@@ -128,11 +128,11 @@ export function MiningSimulator({ documentationContent }: MiningSimulatorProps) 
           </TabsContent>
 
           <TabsContent value="sources">
-            <SourcesTab />
+            <SourcesTab language={language} />
           </TabsContent>
 
           <TabsContent value="documentation">
-            <DocumentationTab content={documentationContent} />
+            <DocumentationTab content={documentationContent} language={language} />
           </TabsContent>
         </Tabs>
 

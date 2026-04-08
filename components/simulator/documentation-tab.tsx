@@ -2,12 +2,15 @@
 
 import { FileText, Download, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { translations, type Language } from '@/lib/translations'
 
 interface DocumentationTabProps {
   content: string
+  language: Language
 }
 
-export function DocumentationTab({ content }: DocumentationTabProps) {
+export function DocumentationTab({ content, language }: DocumentationTabProps) {
+  const t = translations[language]
   // Fonction pour parser le markdown simplifié
   const parseMarkdown = (md: string) => {
     const lines = md.split('\n')
@@ -118,15 +121,15 @@ export function DocumentationTab({ content }: DocumentationTabProps) {
             <BookOpen className="size-5 text-muted-foreground" />
           </div>
           <div>
-            <h3 className="text-sm font-medium">Modèle financier — Ferme de mining Bitcoin</h3>
+            <h3 className="text-sm font-medium">{t.fullDocumentation}</h3>
             <p className="text-xs text-muted-foreground">
-              Documentation complète du modèle de calcul
+              {t.documentationAvailable}
             </p>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={handleDownload}>
           <Download className="size-4 mr-2" />
-          Télécharger .md
+          {t.downloadDocument}
         </Button>
       </div>
 

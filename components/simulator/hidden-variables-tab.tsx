@@ -9,13 +9,16 @@ import {
   MOIS_PAR_PERIODE,
   BTC_TOTAL_PERIODE,
 } from '@/lib/mining-calculator'
+import { translations, type Language } from '@/lib/translations'
 
 interface HiddenVariablesTabProps {
   params: SimulatorParams
   results: SimulatorResults
+  language: Language
 }
 
-export function HiddenVariablesTab({ params, results }: HiddenVariablesTabProps) {
+export function HiddenVariablesTab({ params, results, language }: HiddenVariablesTabProps) {
+  const t = translations[language]
   // Calcul du bénéfice naïf (statique, sans ajustements)
   const farmTH = params.nombreASICs * params.hashrateMachine
   const netTH = params.hashrateReseau * 1e6
@@ -60,49 +63,49 @@ export function HiddenVariablesTab({ params, results }: HiddenVariablesTabProps)
 
   const adjustments = [
     {
-      nom: `Dilution hashrate (${params.croissanceHashrate}%/an)`,
+      nom: `${t.dilutionImpact} (${params.croissanceHashrate}%/an)`,
       impactRevenu: formatCurrency(Math.round(impactDilution)),
       impactCouts: '$0',
       effetNet: formatCurrency(Math.round(impactDilution)),
     },
     {
-      nom: `Downtime (${100 - params.uptime}%)`,
+      nom: `${t.downtimeImpact} (${100 - params.uptime}%)`,
       impactRevenu: formatCurrency(Math.round(impactDowntime)),
       impactCouts: '$0',
       effetNet: formatCurrency(Math.round(impactDowntime)),
     },
     {
-      nom: 'Transaction fees',
+      nom: t.feesImpact,
       impactRevenu: '+' + formatCurrency(Math.round(impactFees)),
       impactCouts: '$0',
       effetNet: '+' + formatCurrency(Math.round(impactFees)),
     },
     {
-      nom: `Inflation élec (+${params.inflationElec}%/an)`,
+      nom: `${t.electricityInflationImpact} (+${params.inflationElec}%/an)`,
       impactRevenu: '$0',
       impactCouts: '+' + formatCurrency(Math.round(impactInflationElec)),
       effetNet: '-' + formatCurrency(Math.round(impactInflationElec)),
     },
     {
-      nom: 'CAPEX infra amort.',
+      nom: t.capexAmortization,
       impactRevenu: '$0',
       impactCouts: '+' + formatCurrency(Math.round(amortCX)),
       effetNet: '-' + formatCurrency(Math.round(amortCX)),
     },
     {
-      nom: `Coût capital (${params.coutCapital}%)`,
+      nom: `${t.capitalCost} (${params.coutCapital}%)`,
       impactRevenu: '$0',
       impactCouts: '+' + formatCurrency(Math.round(capCost)),
       effetNet: '-' + formatCurrency(Math.round(capCost)),
     },
     {
-      nom: `Conversion fiat (${params.spreadConversion}%)`,
+      nom: `${t.conversionFiat} (${params.spreadConversion}%)`,
       impactRevenu: '$0',
       impactCouts: '+' + formatCurrency(Math.round(convCost)),
       effetNet: '-' + formatCurrency(Math.round(convCost)),
     },
     {
-      nom: `Fiscalité (${params.tauxImposition}%)`,
+      nom: `${t.taxation} (${params.tauxImposition}%)`,
       impactRevenu: '$0',
       impactCouts: '+' + formatCurrency(Math.round(results.impot)),
       effetNet: '-' + formatCurrency(Math.round(results.impot)),
@@ -115,29 +118,29 @@ export function HiddenVariablesTab({ params, results }: HiddenVariablesTabProps)
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="text-sm font-medium mb-3">Impact des variables cachées sur le bénéfice</h3>
+        <h3 className="text-sm font-medium mb-3">{t.hiddenVariablesImpact}</h3>
         <p className="text-xs text-muted-foreground mb-4">
-          Comparaison : calcul statique naïf vs calcul ajusté avec toutes les variables.
+          {t.naiveVsAdjusted}
         </p>
 
         <div className="flex flex-wrap gap-3 mb-4">
           <ResultCard
-            label="Bénéfice naïf (statique)"
+            label={t.naiveBenefit}
             value={formatCurrency(Math.round(profitNaive))}
             variant={profitNaive >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Bénéfice réel (ajusté)"
+            label={t.realBenefit}
             value={formatCurrency(Math.round(results.beneficeNet))}
             variant={results.beneficeNet >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Écart"
+            label={t.gap}
             value={formatCurrency(Math.round(ecart))}
             variant="red"
           />
           <ResultCard
-            label="Réduction"
+            label={t.reduction}
             value={profitNaive > 0 ? formatPercent(reduction) : 'N/A'}
             variant="red"
           />
@@ -145,21 +148,21 @@ export function HiddenVariablesTab({ params, results }: HiddenVariablesTabProps)
       </section>
 
       <div className="border-t border-border pt-6">
-        <h3 className="text-sm font-medium mb-4">Décomposition des ajustements</h3>
+        <h3 className="text-sm font-medium mb-4">{t.adjustmentDecomposition}</h3>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-left py-2 px-3 font-normal text-muted-foreground">Variable</th>
+                <th className="text-left py-2 px-3 font-normal text-muted-foreground">{t.variable}</th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  Impact sur revenu
+                  {t.impactOnRevenue}
                 </th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  Impact sur coûts
+                  {t.impactOnCosts}
                 </th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  Effet net
+                  {t.netEffect}
                 </th>
               </tr>
             </thead>
@@ -178,17 +181,17 @@ export function HiddenVariablesTab({ params, results }: HiddenVariablesTabProps)
 
         <div className="flex flex-wrap gap-3 mt-4">
           <ResultCard
-            label="Total ajustements revenu"
+            label={t.totalAdjustmentsRevenue}
             value={formatCurrency(Math.round(totalAjustRevenu))}
             variant={totalAjustRevenu >= 0 ? 'green' : 'red'}
           />
           <ResultCard
-            label="Total ajustements coûts"
+            label={t.totalAdjustmentsCosts}
             value={formatCurrency(Math.round(totalAjustCouts))}
             variant="red"
           />
           <ResultCard
-            label="Impact fiscal"
+            label={t.taxImpact}
             value={'-' + formatCurrency(Math.round(results.impot))}
             variant="red"
           />

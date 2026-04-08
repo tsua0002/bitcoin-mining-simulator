@@ -4,12 +4,15 @@ import { ResultCard } from './result-card'
 import { PoissonChart } from './poisson-chart'
 import type { SimulatorResults } from '@/lib/mining-calculator'
 import { poisson, JOURS_PAR_PERIODE } from '@/lib/mining-calculator'
+import { translations, type Language } from '@/lib/translations'
 
 interface ProbabilityTabProps {
   results: SimulatorResults
+  language: Language
 }
 
-export function ProbabilityTab({ results }: ProbabilityTabProps) {
+export function ProbabilityTab({ results, language }: ProbabilityTabProps) {
+  const t = translations[language]
   const lambda = results.blocsAttendus
 
   const p0 = poisson(0, lambda)
@@ -44,40 +47,36 @@ export function ProbabilityTab({ results }: ProbabilityTabProps) {
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="text-sm font-medium mb-3">Réalité discrète vs moyenne statistique</h3>
+        <h3 className="text-sm font-medium mb-3">{t.discreteVsAverage}</h3>
         <p className="text-sm text-foreground mb-4 leading-relaxed">
-          Quand on gagne un bloc, on reçoit exactement{' '}
-          <strong className="font-semibold">3.125 BTC</strong> (+ fees). Pas{' '}
-          {results.btcMinesAjuste.toFixed(4)}. Le chiffre moyen ne se matérialise que sur un grand
-          nombre de blocs. Avec une petite part du réseau, on peut passer des semaines sans bloc,
-          puis en gagner 2 d&apos;un coup.
+          {t.blockReality}
         </p>
 
         <div className="flex flex-wrap gap-3 mb-4">
           <ResultCard
-            label="Lambda (blocs attendus)"
+            label={t.expectedBlocksLabel}
             value={lambda.toFixed(2)}
             variant="blue"
           />
           <ResultCard
-            label="BTC moyen attendu"
+            label={t.expectedBTCLabel}
             value={results.btcMinesAjuste.toFixed(3)}
             variant="blue"
           />
-          <ResultCard label="BTC par bloc gagné" value="3.125 (exactement)" />
-          <ResultCard label="Écart-type (blocs)" value={Math.sqrt(lambda).toFixed(2)} />
+          <ResultCard label={t.btcPerBlockLabel} value="3.125 (exactly)" />
+          <ResultCard label={t.standardDeviationLabel} value={Math.sqrt(lambda).toFixed(2)} />
         </div>
 
         <div className="flex flex-wrap gap-3">
           <ResultCard
-            label="P(0 bloc) = 0 BTC"
+            label={t.p0Label}
             value={(p0 * 100).toFixed(2) + '%'}
             variant={p0 > 0.3 ? 'red' : 'default'}
           />
-          <ResultCard label="P(1 bloc) = 3.125 BTC" value={(p1 * 100).toFixed(2) + '%'} />
-          <ResultCard label="P(2 blocs) = 6.250 BTC" value={(p2 * 100).toFixed(2) + '%'} />
+          <ResultCard label={t.p1Label} value={(p1 * 100).toFixed(2) + '%'} />
+          <ResultCard label={t.p2Label} value={(p2 * 100).toFixed(2) + '%'} />
           <ResultCard
-            label="P(≥3 blocs)"
+            label={t.p3plusLabel}
             value={(p3plus * 100).toFixed(2) + '%'}
             variant="green"
           />
@@ -86,11 +85,12 @@ export function ProbabilityTab({ results }: ProbabilityTabProps) {
 
       <div className="border-t border-border pt-6">
         <h3 className="text-sm font-medium mb-2">
-          Distribution de Poisson — blocs gagnés sur la période
+          {t.poissonDistribution}
         </h3>
         <p className="text-xs text-muted-foreground mb-4">
-          Probabilité de gagner exactement k blocs sur 52 500 tentatives, avec votre part réseau
-          actuelle :
+          {language === 'fr'
+            ? `Probabilité de gagner exactement k blocs sur 52 500 tentatives, avec votre part réseau actuelle :`
+            : `Probability of winning exactly k blocks out of 52,500 attempts, with your current network share:`}
         </p>
         <PoissonChart data={poissonData} />
 
@@ -98,15 +98,17 @@ export function ProbabilityTab({ results }: ProbabilityTabProps) {
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-left py-2 px-3 font-normal text-muted-foreground">k blocs</th>
-                <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  BTC reçus
+                <th className="text-left py-2 px-3 font-normal text-muted-foreground">
+                  {language === 'fr' ? 'k blocs' : 'k blocks'}
                 </th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  P(exactement k)
+                  {language === 'fr' ? 'BTC reçus' : 'BTC received'}
                 </th>
                 <th className="text-right py-2 px-3 font-normal text-muted-foreground">
-                  P(≤ k) cumulée
+                  {language === 'fr' ? 'P(exactement k)' : 'P(exactly k)'}
+                </th>
+                <th className="text-right py-2 px-3 font-normal text-muted-foreground">
+                  {language === 'fr' ? 'P(≤ k) cumulée' : 'P(≤ k) cumulative'}
                 </th>
               </tr>
             </thead>
@@ -129,34 +131,34 @@ export function ProbabilityTab({ results }: ProbabilityTabProps) {
       </div>
 
       <div className="border-t border-border pt-6">
-        <h3 className="text-sm font-medium mb-2">Convergence vers la moyenne — horizon temporel</h3>
+        <h3 className="text-sm font-medium mb-2">{t.convergenceToAverage}</h3>
         <p className="text-xs text-muted-foreground mb-4">
-          Nombre de périodes (×52 500 blocs) nécessaires pour que l&apos;écart-type relatif passe
-          sous un seuil :
+          {t.convergenceNote}
         </p>
 
         <div className="flex flex-wrap gap-3">
           {convergence.map((c) => (
             <ResultCard
               key={c.target}
-              label={`Écart-type < ${(c.target * 100).toFixed(0)}%`}
+              label={`${language === 'fr' ? 'Écart-type < ' : 'Std dev < '}${(c.target * 100).toFixed(0)}%`}
               value={
                 c.periods > 1000
-                  ? '> 1000 périodes'
-                  : `${c.periods} périodes (~${c.years} ans)`
+                  ? language === 'fr' ? '> 1000 périodes' : '> 1000 periods'
+                  : `${c.periods} ${language === 'fr' ? 'périodes' : 'periods'} (~${c.years} ${language === 'fr' ? 'ans' : 'years'})`
               }
             />
           ))}
           <ResultCard
-            label="Conseil"
-            value={lambda < 10 ? 'Pool mining recommandé' : 'Variance acceptable'}
+            label={language === 'fr' ? 'Conseil' : 'Advice'}
+            value={lambda < 10 ? t.advicePoolMining : t.adviceVarianceAcceptable}
             variant={lambda < 10 ? 'red' : 'green'}
           />
         </div>
 
         <p className="text-[11px] text-muted-foreground mt-3 leading-relaxed">
-          Formule : écart-type relatif = 1/sqrt(lambda × n_périodes). Lambda = blocs attendus par
-          période.
+          {language === 'fr'
+            ? 'Formule : écart-type relatif = 1/sqrt(lambda × n_périodes). Lambda = blocs attendus par période.'
+            : 'Formula: relative standard deviation = 1/sqrt(lambda × n_periods). Lambda = expected blocks per period.'}
         </p>
       </div>
     </div>
