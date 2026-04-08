@@ -148,8 +148,18 @@ export function MiningSimulator({ documentationContentFr, documentationContentEn
         </Tabs>
 
         {/* Footer */}
-        <footer className="mt-12 pt-6 border-t border-border text-center">
+        <footer className="mt-12 pt-6 border-t border-border text-center space-y-2">
           <p className="text-xs text-muted-foreground">{t.footerText}</p>
+          <p className="text-xs text-muted-foreground">
+            <a 
+              href="https://github.com/tsua0002/bitcoin-mining-simulator" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors underline"
+            >
+              GitHub Repository
+            </a>
+          </p>
         </footer>
       </div>
     </div>
